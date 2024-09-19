@@ -1,0 +1,33 @@
+image: gradle:6.6.1-jdk11
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+before_script:
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+
+build:
+  stage: build
+  script:
+    - gradle --build-cache assemble
+    - echo $CI_BUILD_PATH
+    - echo $CI_PROJECT_DIR
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - .gradle
+
+test:
+  stage: test
+  script:
+    - 'gradle test jacocoTestReport'
+  artifacts:
+    when: always
+    expose_as: 'Jacoco Test Report'
+    paths:
+      - builds/jacoco/jacoco.xml
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+
