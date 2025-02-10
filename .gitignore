@@ -7,3 +7,5 @@ build/
 gradle/
 gradle.xml
 settings.gradle
+gradlew
+gradlew.bat
