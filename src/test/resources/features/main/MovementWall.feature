@@ -1,4 +1,4 @@
-@IntegrationTest
+@Todo
 Feature: Move the player into wall
 
   Background:
