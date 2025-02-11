@@ -73,19 +73,31 @@ public class GameEngine {
 	}
 
 	public void keyLeft() {
-		setPlayer(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
+		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
+		if (attemptedLocation == TileType.PASSABLE) {
+			setPlayer(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
+		}
 	}
 
 	public void keyRight() {
-		setPlayer(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
+		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
+		if (attemptedLocation == TileType.PASSABLE) {
+			setPlayer(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
+		}
 	}
 
 	public void keyUp() {
-		setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
+		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
+		if (attemptedLocation == TileType.PASSABLE) {
+			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
+		}
 	}
 
 	public void keyDown() {
-		setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
+		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
+		if (attemptedLocation == TileType.PASSABLE) {
+			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
+		}
 	}
 
 	public boolean isExit() {
