@@ -23,7 +23,7 @@ public class LevelCreator {
 		this.readerWrapper = readerWrapper;
 	}
 
-	private static int prepareLevel(GameEngine gameEngine, BufferedReader reader, int y) throws IOException {
+	private int prepareLevel(GameEngine gameEngine, BufferedReader reader, int y) throws IOException {
 		String line;
 		while ((line = reader.readLine()) != null) {
 			int x = 0;
@@ -34,7 +34,7 @@ public class LevelCreator {
 		return y;
 	}
 
-	private static int processLevel(GameEngine gameEngine, String line, int x, int y) {
+	private int processLevel(GameEngine gameEngine, String line, int x, int y) {
 		for (char ch : line.toCharArray()) {
 			gameEngine.addTile(x, y, TileType.getTileTypeByChar(ch));
 			x++;
