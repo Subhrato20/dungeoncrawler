@@ -1,3 +1,6 @@
+include:
+  - template: Code-Quality.gitlab-ci.yml
+
 image: gradle:6.6.1-jdk11
 
 variables:
@@ -19,6 +22,15 @@ build:
       - build
       - .gradle
 
+code_quality:
+  stage: test
+  allow_failure: false
+  variables:
+    CODE_QUALITY_IMAGE: "registry.gitlab.com/gitlab-org/ci-cd/codequality:latest"
+  artifacts:
+    expose_as: 'Code Quality Report'
+    paths: [ gl-code-quality-report.json ]
+
 test:
   stage: test
   script:
@@ -31,3 +43,10 @@ test:
     reports:
       junit: build/test-results/test/**/TEST-*.xml
 
+code_quality_html:
+  extends: code_quality
+  variables:
+    REPORT_FORMAT: html
+  artifacts:
+    expose_as: 'Code Quality Report HTML'
+    paths: [ gl-code-quality-report.html ]
