@@ -17,12 +17,16 @@ public class GameEngine {
 	private int levelHorizontalDimension;
 	private int levelVerticalDimension;
 	private Point player;
+	private Food food;
 
 	public GameEngine(LevelCreator levelCreator) {
 		exit = false;
 		level = 1;
 		this.levelCreator = levelCreator;
 		this.levelCreator.createLevel(this, level);
+		if (levelHorizontalDimension > 0 && levelVerticalDimension > 0) {
+			spawnFood();
+		}
 	}
 
 	public void run(GameFrame gameFrame) {
@@ -107,4 +111,13 @@ public class GameEngine {
 	public void setExit(boolean exit) {
 		this.exit = exit;
 	}
+
+	public void spawnFood() {
+		food = new Food(this, levelHorizontalDimension, levelVerticalDimension);
+	}
+
+	public Food getFood() {
+		return food;
+	}
+
 }

@@ -2,6 +2,7 @@ package ui;
 
 import java.awt.*;
 
+import engine.Food;
 import engine.GameEngine;
 import tiles.TileType;
 import values.TileColorMap;
@@ -30,4 +31,11 @@ public class TilePainter {
 		graphics.setColor(TileColorMap.get(tileType));
 	}
 
+	public void paintFood(Graphics graphics, Food food, int tileWidth, int tileHeight, TileType tileType) {
+		if (food != null && !food.isCollected()) {
+			graphics.setColor(TileColorMap.get(tileType));
+			graphics.fillOval(food.getLocation().x * tileWidth, food.getLocation().y * tileHeight, tileWidth,
+					tileHeight);
+		}
+	}
 }

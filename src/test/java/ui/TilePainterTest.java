@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;
 
+import engine.Food;
 import engine.GameEngine;
 import tiles.TileType;
 import values.TileColorMap;
@@ -24,7 +25,7 @@ public class TilePainterTest {
 	@InjectMocks
 	TilePainter tilePainter;
 
-
+	Food food;
 
 	@BeforeEach
 	public void setUp() {
@@ -59,6 +60,29 @@ public class TilePainterTest {
 		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER);
 
 		Mockito.verify(graphics).fillRect(20, 60, 10, 20);
+	}
+
+	@Test
+	public void paint_food_when_not_collected() {
+		Food food = Mockito.mock(Food.class);
+		Mockito.when(food.getLocation()).thenReturn(new Point(X, Y));
+		Mockito.when(food.isCollected()).thenReturn(false);
+
+		tilePainter.paintFood(graphics, food, TILE_WIDTH, TILE_HEIGHT, TileType.FOOD);
+
+		InOrder inOrder = Mockito.inOrder(graphics);
+		inOrder.verify(graphics).setColor(Color.RED);
+		inOrder.verify(graphics).fillOval(20, 60, 10, 20);
+	}
+
+	@Test
+	public void do_not_paint_food_when_collected() {
+		Food food = Mockito.mock(Food.class);
+		Mockito.when(food.isCollected()).thenReturn(true);
+
+		tilePainter.paintFood(graphics, food, TILE_WIDTH, TILE_HEIGHT, TileType.FOOD);
+
+		Mockito.verifyNoInteractions(graphics);
 	}
 
 }

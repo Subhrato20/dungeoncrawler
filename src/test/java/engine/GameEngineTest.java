@@ -2,6 +2,7 @@ package engine;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.mockito.Mockito.when;
 
 import java.awt.*;
 
@@ -38,7 +39,7 @@ public class GameEngineTest {
 	public void run() {
 		GameFrame gameFrame = Mockito.mock(GameFrame.class);
 		Component component = Mockito.mock(Component.class);
-		Mockito.when(gameFrame.getComponents()).thenReturn(new Component[] { component });
+		when(gameFrame.getComponents()).thenReturn(new Component[] { component });
 		gameEngine.run(gameFrame);
 		Mockito.verify(component, Mockito.times(1)).repaint();
 	}

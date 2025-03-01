@@ -9,9 +9,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 
 import engine.GameEngine;
-import org.mockito.MockitoAnnotations;
 import tiles.TileType;
 
 public class GamePanelTest {
@@ -51,6 +51,7 @@ public class GamePanelTest {
 		Mockito.verify(tilePainter).paintTiles(graphics, gameEngine, tileWidth, tileHeight);
 		Mockito.verify(tilePainter).paintPlayer(graphics, playerXCoordinate, playerYCoordinate, tileWidth, tileHeight,
 				TileType.PLAYER);
+		Mockito.verify(tilePainter).paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
 	}
 
 	@Test

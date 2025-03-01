@@ -11,7 +11,8 @@ public final class TileColorMap {
 	static {
 		tileColors.put(TileType.PASSABLE, Color.WHITE);
 		tileColors.put(TileType.NOT_PASSABLE, Color.BLACK);
-		tileColors.put(TileType.PLAYER, Color.GREEN);
+		tileColors.put(TileType.PLAYER, Color.BLACK);
+		tileColors.put(TileType.FOOD, Color.RED);
 	}
 
 	private TileColorMap() {
