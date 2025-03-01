@@ -49,4 +49,5 @@ public class FoodTest {
 
 		assertNotEquals(food1.getLocation(), food2.getLocation());
 	}
+
 }

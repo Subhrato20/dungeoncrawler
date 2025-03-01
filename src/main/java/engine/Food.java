@@ -3,25 +3,23 @@ package engine;
 import java.awt.*;
 import java.util.Random;
 
-import tiles.TileType;
-
 public class Food {
 	private Point location;
 	private boolean collected;
+	private Random random;
 
 	public Food(GameEngine gameEngine, int maxWidth, int maxHeight) {
+		this(gameEngine, maxWidth, maxHeight, new Random());
+	}
+
+	public Food(GameEngine gameEngine, int maxWidth, int maxHeight, Random random) {
+		this.random = random;
 		this.location = generateAtRandomPassablePlace(gameEngine, maxWidth, maxHeight);
 	}
 
 	private Point generateAtRandomPassablePlace(GameEngine gameEngine, int maxWidth, int maxHeight) {
-		Random random = new Random();
-		int x, y;
-
-		do {
-			x = random.nextInt(maxWidth);
-			y = random.nextInt(maxHeight);
-		} while (gameEngine.getTileFromCoordinates(x, y) != TileType.PASSABLE);
-
+		int x = random.nextInt(maxWidth);
+		int y = random.nextInt(maxHeight);
 		return new Point(x, y);
 	}
 
