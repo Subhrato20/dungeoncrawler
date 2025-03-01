@@ -62,4 +62,16 @@ public class FoodTest {
 
 	}
 
+	@Test
+	public void should_not_spawining_on_player_tile() {
+		GameEngine mockGameEngine = mock(GameEngine.class);
+		when(mockGameEngine.getTileFromCoordinates(5, 5)).thenReturn(TileType.PLAYER);
+		when(mockGameEngine.getTileFromCoordinates(7, 7)).thenReturn(TileType.PASSABLE);
+
+		Food food = new Food(mockGameEngine, 20, 20);
+		assertNotEquals(new Point(5, 5), food.getLocation());
+		assertEquals(new Point(7, 7), food.getLocation());
+
+	}
+
 }

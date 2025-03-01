@@ -19,7 +19,8 @@ public class Food {
 		do {
 			x = random.nextInt(maxWidth);
 			y = random.nextInt(maxHeight);
-		} while (gameEngine.getTileFromCoordinates(x, y) != TileType.PASSABLE);
+		} while (gameEngine.getTileFromCoordinates(x, y) != TileType.PASSABLE
+				|| gameEngine.getTileFromCoordinates(x, y) == TileType.PLAYER);
 		return new Point(x, y);
 	}
 
