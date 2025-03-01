@@ -2,6 +2,9 @@ package engine;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.awt.*;
@@ -82,6 +85,53 @@ public class GameEngineTest {
 		gameEngine.setExit(exit);
 		boolean actual = gameEngine.isExit();
 		assertThat(actual, equalTo(exit));
+	}
+
+	@Test
+	public void detect_food_and_player_collision() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+
+		gameEngine.setFood(mockFood);
+
+		gameEngine.detectCollision();
+
+		verify(mockFood, Mockito.times(ONE)).collect();
+
+	}
+
+	@Test
+	public void increment_the_eat_count() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+
+		gameEngine.setFood(mockFood);
+
+		gameEngine.detectCollision();
+
+		int eatCount = gameEngine.getEatCount();
+
+		assertEquals(1, eatCount);
+
+	}
+
+	@Test
+	public void food_respawn_at_new_location() {
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(20, 20));
+		gameEngine.setFood(mockFood);
+		gameEngine.detectCollision();
+
+		Point newLocation = gameEngine.getFood().getLocation();
+		assertNotEquals(new Point(10, 10), newLocation);
 	}
 
 }

@@ -13,6 +13,7 @@ public class GameEngine {
 	private final LevelCreator levelCreator;
 	private final Map<Point, TileType> tiles = new HashMap<>();
 	private final int level;
+	private int eatCount = 0;
 	private boolean exit;
 	private int levelHorizontalDimension;
 	private int levelVerticalDimension;
@@ -80,6 +81,7 @@ public class GameEngine {
 		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
 		if (attemptedLocation == TileType.PASSABLE) {
 			setPlayer(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
+			detectCollision();
 		}
 	}
 
@@ -87,6 +89,7 @@ public class GameEngine {
 		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
 		if (attemptedLocation == TileType.PASSABLE) {
 			setPlayer(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
+			detectCollision();
 		}
 	}
 
@@ -94,6 +97,7 @@ public class GameEngine {
 		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
 		if (attemptedLocation == TileType.PASSABLE) {
 			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
+			detectCollision();
 		}
 	}
 
@@ -101,6 +105,7 @@ public class GameEngine {
 		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
 		if (attemptedLocation == TileType.PASSABLE) {
 			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
+			detectCollision();
 		}
 	}
 
@@ -120,4 +125,20 @@ public class GameEngine {
 		return food;
 	}
 
+	public void setFood(Food food) {
+		this.food = food;
+	}
+
+	public void detectCollision() {
+		if (getPlayerXCoordinate() == food.getLocation().getX()
+				&& getPlayerYCoordinate() == food.getLocation().getY()) {
+			food.collect();
+			eatCount++;
+			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
+		}
+	}
+
+	public int getEatCount() {
+		return eatCount;
+	}
 }
