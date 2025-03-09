@@ -2,7 +2,6 @@ plugins {
     id 'java'
     id 'idea'
     id 'jacoco'
-    id 'info.solidsoft.pitest' version '1.9.0'
 }
 
 group 'org.example'
@@ -37,14 +36,3 @@ test {
     exclude "**/*UITest.*"
 }
 
-pitest {
-    targetClasses = ['engine.*', 'launcher.*', 'main.*', 'parser.*',
-                     'tiles.*', 'ui.*', 'values.*', 'wrappers.*']
-    targetTests = ['engine.*', 'launcher.*', 'main.*', 'parser.*', 'tiles.*',
-                   'ui.*', 'values.*', 'wrappers.*']
-    testSourceSets = [sourceSets.test]
-    mainSourceSets = [sourceSets.main]
-    pitestVersion = '1.9.0'
-    junit5PluginVersion = '1.2.0'
-    outputFormats = ['XML', 'HTML']
-}
