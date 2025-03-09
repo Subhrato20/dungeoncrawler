@@ -41,7 +41,7 @@ public class DungeonCrawler implements Runnable {
 		terminate();
 	}
 
-	private void terminateIfExit() {
+	public void terminateIfExit() {
 		if (gameEngine.isExit()) {
 			terminate();
 		}
