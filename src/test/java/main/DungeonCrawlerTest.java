@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 
 import engine.GameEngine;
-import org.mockito.MockitoAnnotations;
 import timer.FramesPerSecondHandler;
 import ui.GameFrame;
 import wrappers.ThreadWrapper;
@@ -41,6 +41,12 @@ public class DungeonCrawlerTest {
 		Mockito.when(gameEngine.isExit()).thenReturn(true);
 		dungeonCrawler.run();
 		Mockito.verify(gameFrame).dispose();
+	}
+
+	@Test
+	public void terminate_when_called() {
+		dungeonCrawler.terminate();
+		Mockito.verify(gameFrame, Mockito.times(1)).dispose();
 	}
 
 	@Test
