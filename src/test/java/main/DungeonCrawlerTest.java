@@ -45,7 +45,8 @@ public class DungeonCrawlerTest {
 
 	@Test
 	public void terminate_when_called() {
-		dungeonCrawler.terminate();
+		Mockito.when(gameEngine.isExit()).thenReturn(true);
+		dungeonCrawler.terminateIfExit();
 		Mockito.verify(gameFrame, Mockito.times(1)).dispose();
 	}
 
