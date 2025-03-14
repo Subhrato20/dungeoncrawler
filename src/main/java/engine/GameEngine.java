@@ -14,6 +14,7 @@ public class GameEngine {
 	private final Map<Point, TileType> tiles = new HashMap<>();
 	private final int level;
 	private int eatCount = 0;
+	private int gameLevel = 1;
 	private boolean exit;
 	private int levelHorizontalDimension;
 	private int levelVerticalDimension;
@@ -22,7 +23,7 @@ public class GameEngine {
 
 	public GameEngine(LevelCreator levelCreator) {
 		exit = false;
-		level = 1;
+		level = gameLevel;
 		this.levelCreator = levelCreator;
 		this.levelCreator.createLevel(this, level);
 		if (levelHorizontalDimension > 0 && levelVerticalDimension > 0) {
@@ -134,12 +135,26 @@ public class GameEngine {
 				&& getPlayerYCoordinate() == food.getLocation().getY()) {
 			food.collect();
 			eatCount++;
+			incrementGameLevel();
 			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
 
 		}
 	}
 
+	private void incrementGameLevel() {
+		if (eatCount >= 30) {
+			gameLevel++;
+			// System.out.println(gameLevel);
+			eatCount = 0;
+			spawnFood();
+		}
+	}
+
 	public int getEatCount() {
 		return eatCount;
+	}
+
+	public int getGameLevel() {
+		return gameLevel;
 	}
 }

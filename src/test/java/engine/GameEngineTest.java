@@ -134,4 +134,60 @@ public class GameEngineTest {
 		assertNotEquals(new Point(10, 10), newLocation);
 	}
 
+	@Test
+	public void should_increment_game_level_when_eat_count_reaches_30() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+
+		gameEngine.setFood(mockFood);
+
+		for (int i = 0; i < 30; i++) {
+			gameEngine.detectCollision();
+		}
+
+		int actualLevel = gameEngine.getGameLevel();
+		assertEquals(2, actualLevel);
+		assertEquals(0, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_not_increment_game_level_before_30_food_items() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		for (int i = 0; i < 29; i++) {
+			gameEngine.detectCollision();
+		}
+
+		assertEquals(1, gameEngine.getGameLevel());
+		assertEquals(29, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_increment_level_exactly_at_30_food_items() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		for (int i = 0; i < 30; i++) {
+			gameEngine.detectCollision();
+		}
+
+		assertEquals(2, gameEngine.getGameLevel());
+		assertEquals(0, gameEngine.getEatCount());
+	}
+
 }

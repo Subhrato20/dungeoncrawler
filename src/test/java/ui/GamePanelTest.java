@@ -135,15 +135,63 @@ public class GamePanelTest {
 	public void is_font_of_score_Arial_and_BOLD() {
 		Graphics graphics = Mockito.mock(Graphics.class);
 		Mockito.when(gameEngine.getEatCount()).thenReturn(10);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(1);
 		gamePanel.paint(graphics);
-		Mockito.verify(graphics).setFont(new Font("Arial", Font.BOLD, 20));
+		Mockito.verify(graphics, Mockito.atLeastOnce()).setFont(new Font("Arial", Font.BOLD, 20));
 	}
 
 	@Test
 	public void is_font_of_score_printing_in_White_Color() {
 		Graphics graphics = Mockito.mock(Graphics.class);
 		Mockito.when(gameEngine.getEatCount()).thenReturn(10);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(1);
 		gamePanel.paint(graphics);
-		Mockito.verify(graphics).setColor(Color.WHITE);
+		Mockito.verify(graphics, Mockito.atLeastOnce()).setColor(Color.WHITE);
 	}
+
+	@Test
+	public void is_level_updating() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(2);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Level: 2", 20, 50);
+	}
+
+	@Test
+	public void is_level_one() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(1);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Level: 1", 20, 50);
+	}
+
+	@Test
+	public void is_level_large_number() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(99999);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Level: 99999", 20, 50);
+	}
+
+	@Test
+	public void is_font_of_level_Arial_and_BOLD() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(5);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics, Mockito.atLeastOnce()).setFont(new Font("Arial", Font.BOLD, 20));
+	}
+
+	@Test
+	public void is_font_of_level_printing_in_White_Color() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getGameLevel()).thenReturn(5);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics, Mockito.atLeastOnce()).setColor(Color.WHITE);
+	}
+
 }

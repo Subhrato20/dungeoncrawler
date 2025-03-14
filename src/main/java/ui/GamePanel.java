@@ -34,6 +34,17 @@ public class GamePanel extends Panel {
 				tileWidth, tileHeight, TileType.PLAYER);
 		tilePainter.paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
 
+		previewScoreUI(graphics);
+		previewLevelUI(graphics);
+	}
+
+	private void previewLevelUI(Graphics graphics) {
+		graphics.setFont(new Font("Arial", Font.BOLD, 20));
+		graphics.setColor(Color.WHITE);
+		graphics.drawString("Level: " + gameEngine.getGameLevel(), 20, 50);
+	}
+
+	private void previewScoreUI(Graphics graphics) {
 		graphics.setFont(new Font("Arial", Font.BOLD, 20));
 		graphics.setColor(Color.WHITE);
 		graphics.drawString("Score: " + gameEngine.getEatCount(), 20, 30);
