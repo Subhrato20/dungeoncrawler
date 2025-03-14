@@ -33,6 +33,10 @@ public class GamePanel extends Panel {
 		tilePainter.paintPlayer(graphics, gameEngine.getPlayerXCoordinate(), gameEngine.getPlayerYCoordinate(),
 				tileWidth, tileHeight, TileType.PLAYER);
 		tilePainter.paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
+
+		graphics.setFont(new Font("Arial", Font.BOLD, 20));
+		graphics.setColor(Color.WHITE);
+		graphics.drawString("Score: " + gameEngine.getEatCount(), 20, 30);
 	}
 
 	@Override
