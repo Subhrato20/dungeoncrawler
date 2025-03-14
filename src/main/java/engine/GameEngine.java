@@ -135,6 +135,7 @@ public class GameEngine {
 			food.collect();
 			eatCount++;
 			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
+
 		}
 	}
 

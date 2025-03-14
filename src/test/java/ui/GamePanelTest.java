@@ -106,4 +106,44 @@ public class GamePanelTest {
 		boolean actual = gamePanel.keyDown(null, Event.ESCAPE);
 		assertSame(true, actual);
 	}
+
+	@Test
+	public void is_score_updating() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(5);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Score: 5", 20, 30);
+	}
+
+	@Test
+	public void is_score_zero() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Score: 0", 20, 30);
+	}
+
+	@Test
+	public void is_score_large_number() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(123456789);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).drawString("Score: 123456789", 20, 30);
+	}
+
+	@Test
+	public void is_font_of_score_Arial_and_BOLD() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(10);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).setFont(new Font("Arial", Font.BOLD, 20));
+	}
+
+	@Test
+	public void is_font_of_score_printing_in_White_Color() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(10);
+		gamePanel.paint(graphics);
+		Mockito.verify(graphics).setColor(Color.WHITE);
+	}
 }
