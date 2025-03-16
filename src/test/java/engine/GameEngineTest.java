@@ -284,4 +284,28 @@ public class GameEngineTest {
 		assertTrue(gameEngine.isVictory());
 	}
 
+	@Test
+	public void keyLeft_should_set_growth_direction_to_horizontal() {
+		gameEngine.keyLeft();
+		assertEquals(GameEngine.GrowthDirection.HORIZONTAL, gameEngine.getGrowthDirection());
+	}
+
+	@Test
+	public void keyRight_should_set_growth_direction_to_horizontal() {
+		gameEngine.keyRight();
+		assertEquals(GameEngine.GrowthDirection.HORIZONTAL, gameEngine.getGrowthDirection());
+	}
+
+	@Test
+	public void keyUp_should_set_growth_direction_to_vertical() {
+		gameEngine.keyUp();
+		assertEquals(GameEngine.GrowthDirection.VERTICAL, gameEngine.getGrowthDirection());
+	}
+
+	@Test
+	public void keyDown_should_set_growth_direction_to_vertical() {
+		gameEngine.keyDown();
+		assertEquals(GameEngine.GrowthDirection.VERTICAL, gameEngine.getGrowthDirection());
+	}
+
 }

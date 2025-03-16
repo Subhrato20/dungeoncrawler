@@ -11,92 +11,59 @@ public class PlayerMovement {
 	}
 
 	public void moveLeft() {
-		int currentX = gameEngine.getPlayerXCoordinate();
-		int currentY = gameEngine.getPlayerYCoordinate();
-		int newX = currentX - 1;
-		if (newX < 0) {
-			if (gameEngine.getGameLevel() <= 2) {
-				newX = gameEngine.getLevelHorizontalDimension() - 1;
-			} else {
-				return;
-			}
-		}
-
-		if (gameEngine.getGameLevel() > 2) {
-			TileType tile = gameEngine.getTileFromCoordinates(newX, currentY);
-			if (tile == TileType.NOT_PASSABLE) {
-				return;
-			}
-		}
-
-		gameEngine.setPlayer(newX, currentY);
+		move(-1, 0);
 	}
 
 	public void moveRight() {
-		int currentX = gameEngine.getPlayerXCoordinate();
-		int currentY = gameEngine.getPlayerYCoordinate();
-		int newX = currentX + 1;
-		if (newX >= gameEngine.getLevelHorizontalDimension()) {
-			if (gameEngine.getGameLevel() <= 2) {
-				newX = 0;
-			} else {
-				return;
-			}
-		}
-
-		if (gameEngine.getGameLevel() > 2) {
-			TileType tile = gameEngine.getTileFromCoordinates(newX, currentY);
-			if (tile == TileType.NOT_PASSABLE) {
-				return;
-			}
-		}
-
-		gameEngine.setPlayer(newX, currentY);
+		move(1, 0);
 	}
 
 	public void moveUp() {
-		int currentX = gameEngine.getPlayerXCoordinate();
-		int currentY = gameEngine.getPlayerYCoordinate();
-		int newY = currentY - 1;
-
-		if (newY < 0) {
-			if (gameEngine.getGameLevel() <= 2) {
-				newY = gameEngine.getLevelVerticalDimension() - 1;
-			} else {
-				return;
-			}
-		}
-
-		if (gameEngine.getGameLevel() > 2) {
-			TileType tile = gameEngine.getTileFromCoordinates(currentX, newY);
-			if (tile == TileType.NOT_PASSABLE) {
-				return;
-			}
-		}
-
-		gameEngine.setPlayer(currentX, newY);
+		move(0, -1);
 	}
 
 	public void moveDown() {
+		move(0, 1);
+	}
+
+	private void move(int deltaX, int deltaY) {
 		int currentX = gameEngine.getPlayerXCoordinate();
 		int currentY = gameEngine.getPlayerYCoordinate();
-		int newY = currentY + 1;
+		int newX = currentX + deltaX;
+		int newY = currentY + deltaY;
 
-		if (newY >= gameEngine.getLevelVerticalDimension()) {
-			if (gameEngine.getGameLevel() <= 2) {
-				newY = 0;
-			} else {
-				return;
+		boolean isHorizontal = deltaX != 0;
+		boolean isVertical = deltaY != 0;
+
+		if (isHorizontal) {
+			int horizontalDim = gameEngine.getLevelHorizontalDimension();
+			if (newX < 0 || newX >= horizontalDim) {
+				if (gameEngine.getGameLevel() <= 2) {
+					newX = (newX < 0) ? horizontalDim - 1 : 0;
+				} else {
+					return;
+				}
+			}
+		}
+
+		if (isVertical) {
+			int verticalDim = gameEngine.getLevelVerticalDimension();
+			if (newY < 0 || newY >= verticalDim) {
+				if (gameEngine.getGameLevel() <= 2) {
+					newY = (newY < 0) ? verticalDim - 1 : 0;
+				} else {
+					return;
+				}
 			}
 		}
 
 		if (gameEngine.getGameLevel() > 2) {
-			TileType tile = gameEngine.getTileFromCoordinates(currentX, newY);
+			TileType tile = gameEngine.getTileFromCoordinates(newX, newY);
 			if (tile == TileType.NOT_PASSABLE) {
 				return;
 			}
 		}
 
-		gameEngine.setPlayer(currentX, newY);
+		gameEngine.setPlayer(newX, newY);
 	}
 }

@@ -61,6 +61,7 @@ public class PlayerMovementTest {
 	void should_move_left_into_passable_tile_level3() {
 		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
 		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelHorizontalDimension()).thenReturn(10);
 		when(gameEngine.getGameLevel()).thenReturn(3);
 		when(gameEngine.getTileFromCoordinates(4, 5)).thenReturn(TileType.PASSABLE);
 		playerMovement.moveLeft();
@@ -150,6 +151,7 @@ public class PlayerMovementTest {
 	void should_move_up_into_passable_tile_level3() {
 		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
 		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelVerticalDimension()).thenReturn(10);
 		when(gameEngine.getGameLevel()).thenReturn(3);
 		when(gameEngine.getTileFromCoordinates(5, 4)).thenReturn(TileType.PASSABLE);
 		playerMovement.moveUp();
@@ -194,6 +196,78 @@ public class PlayerMovementTest {
 		when(gameEngine.getTileFromCoordinates(5, 6)).thenReturn(TileType.NOT_PASSABLE);
 		playerMovement.moveDown();
 		verify(gameEngine, never()).setPlayer(anyInt(), anyInt());
+	}
+
+	@Test
+	void should_move_left_to_zero_in_level1() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(1);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelHorizontalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(1);
+		playerMovement.moveLeft();
+		verify(gameEngine).setPlayer(0, 5);
+	}
+
+	@Test
+	void should_wrap_right_in_level1_from_maxX() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(9);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelHorizontalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(1);
+		playerMovement.moveRight();
+		verify(gameEngine).setPlayer(0, 5);
+	}
+
+	@Test
+	void should_move_up_to_zero_in_level1() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(1);
+		when(gameEngine.getLevelVerticalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(1);
+		playerMovement.moveUp();
+		verify(gameEngine).setPlayer(5, 0);
+	}
+
+	@Test
+	void should_wrap_down_in_level1_from_maxY() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(9);
+		when(gameEngine.getLevelVerticalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(1);
+		playerMovement.moveDown();
+		verify(gameEngine).setPlayer(5, 0);
+	}
+
+	@Test
+	void should_move_left_into_blocked_tile_in_level2() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelHorizontalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(2);
+		when(gameEngine.getTileFromCoordinates(4, 5)).thenReturn(TileType.NOT_PASSABLE);
+		playerMovement.moveLeft();
+		verify(gameEngine).setPlayer(4, 5);
+	}
+
+	@Test
+	void should_not_wrap_right_in_level3() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(9);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelHorizontalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(3);
+		playerMovement.moveRight();
+		verify(gameEngine, never()).setPlayer(anyInt(), anyInt());
+	}
+
+	@Test
+	void should_move_down_into_passable_tile_level3() {
+		when(gameEngine.getPlayerXCoordinate()).thenReturn(5);
+		when(gameEngine.getPlayerYCoordinate()).thenReturn(5);
+		when(gameEngine.getLevelVerticalDimension()).thenReturn(10);
+		when(gameEngine.getGameLevel()).thenReturn(3);
+		when(gameEngine.getTileFromCoordinates(5, 6)).thenReturn(TileType.PASSABLE);
+		playerMovement.moveDown();
+		verify(gameEngine).setPlayer(5, 6);
 	}
 
 }

@@ -57,8 +57,8 @@ public class GamePanelTest {
 		gamePanel.paint(graphics);
 
 		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintTiles(graphics, gameEngine, tileWidth, tileHeight);
-		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintPlayer(graphics, playerXCoordinate, playerYCoordinate,
-				tileWidth, tileHeight, TileType.PLAYER, playerLength);
+		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintPlayer(graphics, gameEngine, playerXCoordinate,
+				playerYCoordinate, tileWidth, tileHeight, TileType.PLAYER, playerLength);
 		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintFood(graphics, gameEngine.getFood(), tileWidth,
 				tileHeight, TileType.FOOD);
 	}

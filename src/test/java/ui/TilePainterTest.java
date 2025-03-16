@@ -8,6 +8,7 @@ import org.mockito.*;
 
 import engine.Food;
 import engine.GameEngine;
+import engine.GameEngine.GrowthDirection;
 import tiles.TileType;
 import values.TileColorMap;
 
@@ -51,31 +52,52 @@ public class TilePainterTest {
 		inOrder.verify(graphics).setColor(TileColorMap.get(TileType.NOT_PASSABLE));
 		inOrder.verify(graphics).fillRect(10, 20, 10, 20);
 		inOrder.verify(graphics).fillRect(10, 40, 10, 20);
-
 	}
 
 	@Test
 	public void paint_player_with_length_1() {
-		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, 1);
+		tilePainter.paintPlayer(graphics, gameEngine, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, 1);
 		Mockito.verify(graphics).fillRect(20, 60, 10, 20);
 	}
 
 	@Test
-	public void paint_player_with_length_3() {
+	public void paint_player_with_length_3_horizontal() {
 		int playerLength = 3;
-		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		Mockito.when(gameEngine.getGrowthDirection()).thenReturn(GrowthDirection.HORIZONTAL);
+		tilePainter.paintPlayer(graphics, gameEngine, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
 		int expectedWidth = TILE_WIDTH * playerLength;
 		int xPos = X * TILE_WIDTH - (expectedWidth - TILE_WIDTH) / 2;
 		Mockito.verify(graphics).fillRect(xPos, Y * TILE_HEIGHT, expectedWidth, TILE_HEIGHT);
 	}
 
 	@Test
-	public void paint_player_with_large_length() {
+	public void paint_player_with_length_3_vertical() {
+		int playerLength = 3;
+		Mockito.when(gameEngine.getGrowthDirection()).thenReturn(GrowthDirection.VERTICAL);
+		tilePainter.paintPlayer(graphics, gameEngine, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		int expectedHeight = TILE_HEIGHT * playerLength;
+		int yPos = Y * TILE_HEIGHT - (expectedHeight - TILE_HEIGHT) / 2;
+		Mockito.verify(graphics).fillRect(X * TILE_WIDTH, yPos, TILE_WIDTH, expectedHeight);
+	}
+
+	@Test
+	public void paint_player_with_large_length_horizontal() {
 		int playerLength = 1450;
-		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		Mockito.when(gameEngine.getGrowthDirection()).thenReturn(GrowthDirection.HORIZONTAL);
+		tilePainter.paintPlayer(graphics, gameEngine, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
 		int expectedWidth = TILE_WIDTH * playerLength;
 		int xPos = X * TILE_WIDTH - (expectedWidth - TILE_WIDTH) / 2;
 		Mockito.verify(graphics).fillRect(xPos, Y * TILE_HEIGHT, expectedWidth, TILE_HEIGHT);
+	}
+
+	@Test
+	public void paint_player_with_large_length_vertical() {
+		int playerLength = 1450;
+		Mockito.when(gameEngine.getGrowthDirection()).thenReturn(GrowthDirection.VERTICAL);
+		tilePainter.paintPlayer(graphics, gameEngine, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		int expectedHeight = TILE_HEIGHT * playerLength;
+		int yPos = Y * TILE_HEIGHT - (expectedHeight - TILE_HEIGHT) / 2;
+		Mockito.verify(graphics).fillRect(X * TILE_WIDTH, yPos, TILE_WIDTH, expectedHeight);
 	}
 
 	@Test
@@ -100,5 +122,4 @@ public class TilePainterTest {
 
 		Mockito.verifyNoInteractions(graphics);
 	}
-
 }
