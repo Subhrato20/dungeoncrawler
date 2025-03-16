@@ -12,9 +12,10 @@ public class GameEngine {
 
 	private final LevelCreator levelCreator;
 	private final Map<Point, TileType> tiles = new HashMap<>();
-	private final int level;
 	private int eatCount = 0;
 	private int gameLevel = 1;
+	private boolean gameOver = false;
+	private boolean victory = false;
 	private boolean exit;
 	private int levelHorizontalDimension;
 	private int levelVerticalDimension;
@@ -25,12 +26,12 @@ public class GameEngine {
 
 	public GameEngine(LevelCreator levelCreator) {
 		exit = false;
-		level = gameLevel;
 		this.levelCreator = levelCreator;
-		this.levelCreator.createLevel(this, level);
+		this.levelCreator.createLevel(this, gameLevel);
 
 		if (levelHorizontalDimension > 0 && levelVerticalDimension > 0) {
 			spawnFood();
+			placeObstacles();
 		}
 
 		this.playerMovement = new PlayerMovement(this);
@@ -124,22 +125,50 @@ public class GameEngine {
 	}
 
 	public void detectCollision() {
-		if (food == null)
-			return;
+		if (food != null) {
+			int foodX = food.getLocation().x;
+			int foodY = food.getLocation().y;
+			int playerX = getPlayerXCoordinate();
+			int playerY = getPlayerYCoordinate();
+			int playerLength = getPlayerLength();
+			int leftX = playerX - (playerLength / 2);
+			int rightX = leftX + playerLength - 1;
 
-		int foodX = food.getLocation().x;
-		int foodY = food.getLocation().y;
-		int playerX = getPlayerXCoordinate();
-		int playerY = getPlayerYCoordinate();
-		int playerLength = getPlayerLength();
-		int leftX = playerX - (playerLength / 2);
-		int rightX = leftX + playerLength - 1;
+			if (foodY == playerY && foodX >= leftX && foodX <= rightX) {
+				food.collect();
+				eatCount++;
+				incrementGameLevel();
+				this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
+			}
+		}
 
-		if (foodY == playerY && foodX >= leftX && foodX <= rightX) {
-			food.collect();
-			eatCount++;
-			incrementGameLevel();
-			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
+		if (gameLevel >= 2) {
+			int playerX = getPlayerXCoordinate();
+			int playerY = getPlayerYCoordinate();
+			if (tiles.containsKey(new Point(playerX, playerY))
+					&& tiles.get(new Point(playerX, playerY)) == TileType.OBSTACLE) {
+				setGameOver(true);
+			}
+		}
+		if (gameLevel > 4) {
+			setVictory(true);
+		}
+	}
+
+	private void placeObstacles() {
+		if (gameLevel >= 2) {
+			Point obstacle1Location = new Point(5, 5);
+			Point obstacle2Location = new Point(15, 3);
+			if (obstacle1Location.x < levelHorizontalDimension && obstacle1Location.y < levelVerticalDimension
+					&& !(obstacle1Location.x == getPlayerXCoordinate()
+							&& obstacle1Location.y == getPlayerYCoordinate())) {
+				tiles.put(obstacle1Location, TileType.OBSTACLE);
+			}
+			if (obstacle2Location.x < levelHorizontalDimension && obstacle2Location.y < levelVerticalDimension
+					&& !(obstacle2Location.x == getPlayerXCoordinate()
+							&& obstacle2Location.y == getPlayerYCoordinate())) {
+				tiles.put(obstacle2Location, TileType.OBSTACLE);
+			}
 		}
 	}
 
@@ -148,6 +177,7 @@ public class GameEngine {
 			gameLevel++;
 			eatCount = 0;
 			spawnFood();
+			placeObstacles();
 		}
 	}
 
@@ -161,5 +191,21 @@ public class GameEngine {
 
 	public int getPlayerLength() {
 		return 1 + eatCount;
+	}
+
+	public boolean isGameOver() {
+		return gameOver;
+	}
+
+	public void setGameOver(boolean gameOver) {
+		this.gameOver = gameOver;
+	}
+
+	public boolean isVictory() {
+		return victory;
+	}
+
+	public void setVictory(boolean victory) {
+		this.victory = victory;
 	}
 }

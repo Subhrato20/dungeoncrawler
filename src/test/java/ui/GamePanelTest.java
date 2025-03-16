@@ -203,4 +203,78 @@ public class GamePanelTest {
 		Mockito.verify(graphics, Mockito.atLeastOnce()).setColor(Color.WHITE);
 	}
 
+	@Test
+	public void should_display_game_over_screen_when_game_over() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		FontMetrics mockFontMetrics = Mockito.mock(FontMetrics.class);
+
+		Mockito.when(graphics.getFontMetrics()).thenReturn(mockFontMetrics);
+		Mockito.when(mockFontMetrics.stringWidth(Mockito.anyString())).thenReturn(100);
+		Mockito.when(mockFontMetrics.getHeight()).thenReturn(20);
+		Mockito.when(mockFontMetrics.getAscent()).thenReturn(10);
+
+		Mockito.when(gameEngine.isGameOver()).thenReturn(true);
+
+		gamePanel.paint(graphics);
+
+		Mockito.verify(graphics).setColor(Color.RED);
+		Mockito.verify(graphics).setFont(Mockito.any(Font.class));
+		Mockito.verify(graphics).drawString(Mockito.eq("Game Over"), Mockito.anyInt(), Mockito.anyInt());
+	}
+
+	@Test
+	public void should_display_you_win_screen_when_victory() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		FontMetrics mockFontMetrics = Mockito.mock(FontMetrics.class);
+
+		Mockito.when(graphics.getFontMetrics()).thenReturn(mockFontMetrics);
+		Mockito.when(mockFontMetrics.stringWidth(Mockito.anyString())).thenReturn(100);
+		Mockito.when(mockFontMetrics.getHeight()).thenReturn(20);
+		Mockito.when(mockFontMetrics.getAscent()).thenReturn(10);
+
+		Mockito.when(gameEngine.isVictory()).thenReturn(true);
+
+		gamePanel.paint(graphics);
+
+		Mockito.verify(graphics).setColor(Color.RED);
+		Mockito.verify(graphics).setFont(Mockito.any(Font.class));
+		Mockito.verify(graphics).drawString(Mockito.eq("You Win!"), Mockito.anyInt(), Mockito.anyInt());
+	}
+
+	@Test
+	public void keyDown_should_not_process_input_when_game_over() {
+		Mockito.when(gameEngine.isGameOver()).thenReturn(true);
+
+		gamePanel.keyDown(null, Event.LEFT);
+		gamePanel.keyDown(null, Event.RIGHT);
+		gamePanel.keyDown(null, Event.UP);
+		gamePanel.keyDown(null, Event.DOWN);
+
+		Mockito.verify(gameEngine, Mockito.never()).keyLeft();
+		Mockito.verify(gameEngine, Mockito.never()).keyRight();
+		Mockito.verify(gameEngine, Mockito.never()).keyUp();
+		Mockito.verify(gameEngine, Mockito.never()).keyDown();
+	}
+
+	@Test
+	public void should_not_draw_game_over_text_when_not_game_over() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.isGameOver()).thenReturn(false);
+
+		gamePanel.paint(graphics);
+
+		Mockito.verify(graphics, Mockito.never()).drawString(Mockito.eq("Game Over"), Mockito.anyInt(),
+				Mockito.anyInt());
+	}
+
+	@Test
+	public void should_not_draw_victory_text_when_not_victory() {
+		Graphics graphics = Mockito.mock(Graphics.class);
+		Mockito.when(gameEngine.isVictory()).thenReturn(false);
+
+		gamePanel.paint(graphics);
+
+		Mockito.verify(graphics, Mockito.never()).drawString(Mockito.eq("You Win!"), Mockito.anyInt(),
+				Mockito.anyInt());
+	}
 }

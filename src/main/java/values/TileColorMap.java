@@ -13,6 +13,7 @@ public final class TileColorMap {
 		tileColors.put(TileType.NOT_PASSABLE, Color.BLACK);
 		tileColors.put(TileType.PLAYER, Color.BLACK);
 		tileColors.put(TileType.FOOD, Color.RED);
+		tileColors.put(TileType.OBSTACLE, Color.ORANGE);
 	}
 
 	private TileColorMap() {

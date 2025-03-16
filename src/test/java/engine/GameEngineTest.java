@@ -2,8 +2,7 @@ package engine;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -157,7 +156,7 @@ public class GameEngineTest {
 
 		gameEngine.setFood(mockFood);
 
-		for (int i = 0; i < 30; i++) {
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -176,7 +175,7 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int i = 0; i < 29; i++) {
+		for (int eatCount = 0; eatCount < 29; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -194,12 +193,95 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int i = 0; i < 30; i++) {
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
 		assertEquals(2, gameEngine.getGameLevel());
 		assertEquals(0, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_not_place_obstacles_at_game_start_level_1() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		TileType tileAt5x5 = gameEngine.getTileFromCoordinates(5, 5);
+		TileType tileAt15x3 = gameEngine.getTileFromCoordinates(15, 3);
+		assertNull(tileAt5x5);
+		assertNull(tileAt15x3);
+	}
+
+	@Test
+	public void should_place_obstacles_when_game_level_reaches_2() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
+			gameEngine.detectCollision();
+		}
+		assertEquals(2, gameEngine.getGameLevel());
+		assertEquals(TileType.OBSTACLE, gameEngine.getTileFromCoordinates(5, 5));
+		assertEquals(TileType.OBSTACLE, gameEngine.getTileFromCoordinates(15, 3));
+	}
+
+	@Test
+	public void should_not_place_obstacles_if_outside_level_dimensions() {
+		gameEngine.setLevelHorizontalDimension(4);
+		gameEngine.setLevelVerticalDimension(4);
+		gameEngine.addTile(0, 0, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(0, 0));
+		gameEngine.setFood(mockFood);
+
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
+			gameEngine.detectCollision();
+		}
+
+		assertEquals(2, gameEngine.getGameLevel());
+		assertNull(gameEngine.getTileFromCoordinates(5, 5));
+		assertNull(gameEngine.getTileFromCoordinates(15, 3));
+	}
+
+	@Test
+	public void should_diplay_game_over_when_player_collides_with_obstacle() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(4, 5, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(4, 5));
+
+		gameEngine.setFood(mockFood);
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
+			gameEngine.detectCollision();
+		}
+
+		assertEquals(2, gameEngine.getGameLevel());
+
+		gameEngine.keyRight();
+
+		assertTrue(gameEngine.isGameOver());
+	}
+
+	@Test
+	public void should_set_victory_when_game_level_exceeds_4() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		for (int eatCount = 0; eatCount < 120; eatCount++) {
+			gameEngine.detectCollision();
+		}
+
+		assertTrue(gameEngine.isVictory());
 	}
 
 }
