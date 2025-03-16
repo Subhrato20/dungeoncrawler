@@ -29,13 +29,44 @@ public class GamePanel extends Panel {
 	public void paint(Graphics graphics) {
 		super.paint(graphics);
 		requestFocusInWindow();
-		tilePainter.paintTiles(graphics, gameEngine, tileWidth, tileHeight);
-		tilePainter.paintPlayer(graphics, gameEngine.getPlayerXCoordinate(), gameEngine.getPlayerYCoordinate(),
-				tileWidth, tileHeight, TileType.PLAYER, gameEngine.getPlayerLength());
-		tilePainter.paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
+		if (gameEngine.isGameOver()) {
+			previewGameOverUI(graphics);
 
-		previewScoreUI(graphics);
-		previewLevelUI(graphics);
+		} else if (gameEngine.isVictory()) {
+			previewVictoryUI(graphics);
+		} else {
+			tilePainter.paintTiles(graphics, gameEngine, tileWidth, tileHeight);
+			tilePainter.paintPlayer(graphics, gameEngine.getPlayerXCoordinate(), gameEngine.getPlayerYCoordinate(),
+					tileWidth, tileHeight, TileType.PLAYER, gameEngine.getPlayerLength());
+			tilePainter.paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
+
+			previewScoreUI(graphics);
+			previewLevelUI(graphics);
+		}
+	}
+
+	private void previewGameOverUI(Graphics graphics) {
+		graphics.setColor(Color.RED);
+		graphics.setFont(new Font("Arial", Font.BOLD, 48));
+		FontMetrics fm = graphics.getFontMetrics();
+		String gameOverText = "Game Over";
+		int textWidth = fm.stringWidth(gameOverText);
+		int textHeight = fm.getHeight();
+		int x = (getWidth() - textWidth) / 2;
+		int y = (getHeight() - textHeight) / 2 + fm.getAscent();
+		graphics.drawString(gameOverText, x, y);
+	}
+
+	private void previewVictoryUI(Graphics graphics) {
+		graphics.setColor(Color.RED);
+		graphics.setFont(new Font("Arial", Font.BOLD, 48));
+		FontMetrics fm = graphics.getFontMetrics();
+		String gameOverText = "You Win!";
+		int textWidth = fm.stringWidth(gameOverText);
+		int textHeight = fm.getHeight();
+		int x = (getWidth() - textWidth) / 2;
+		int y = (getHeight() - textHeight) / 2 + fm.getAscent();
+		graphics.drawString(gameOverText, x, y);
 	}
 
 	private void previewLevelUI(Graphics graphics) {
@@ -65,16 +96,18 @@ public class GamePanel extends Panel {
 
 	@Override
 	public boolean keyDown(Event evt, int key) {
-		if (key == Event.LEFT) {
-			gameEngine.keyLeft();
-		} else if (key == Event.RIGHT) {
-			gameEngine.keyRight();
-		} else if (key == Event.UP) {
-			gameEngine.keyUp();
-		} else if (key == Event.DOWN) {
-			gameEngine.keyDown();
+		if (!gameEngine.isGameOver()) {
+			if (key == Event.LEFT) {
+				gameEngine.keyLeft();
+			} else if (key == Event.RIGHT) {
+				gameEngine.keyRight();
+			} else if (key == Event.UP) {
+				gameEngine.keyUp();
+			} else if (key == Event.DOWN) {
+				gameEngine.keyDown();
+			}
+			return true;
 		}
-
 		return true;
 	}
 }
