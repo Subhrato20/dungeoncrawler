@@ -30,4 +30,9 @@ public class TileColorMapTest {
 		assertSame(Color.RED, TileColorMap.get(TileType.FOOD));
 	}
 
+	@Test
+	public void obstacle() {
+		assertSame(Color.ORANGE, TileColorMap.get(TileType.OBSTACLE));
+	}
+
 }
