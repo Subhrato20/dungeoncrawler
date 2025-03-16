@@ -21,14 +21,19 @@ public class GameEngine {
 	private Point player;
 	private Food food;
 
+	private PlayerMovement playerMovement;
+
 	public GameEngine(LevelCreator levelCreator) {
 		exit = false;
 		level = gameLevel;
 		this.levelCreator = levelCreator;
 		this.levelCreator.createLevel(this, level);
+
 		if (levelHorizontalDimension > 0 && levelVerticalDimension > 0) {
 			spawnFood();
 		}
+
+		this.playerMovement = new PlayerMovement(this);
 	}
 
 	public void run(GameFrame gameFrame) {
@@ -66,48 +71,36 @@ public class GameEngine {
 		return tiles.get(new Point(x, y));
 	}
 
-	private void setPlayer(int x, int y) {
-		player = new Point(x, y);
+	public void setPlayer(int x, int y) {
+		this.player = new Point(x, y);
 	}
 
 	public int getPlayerXCoordinate() {
-		return (int) player.getX();
+		return player == null ? 0 : (int) player.getX();
 	}
 
 	public int getPlayerYCoordinate() {
-		return (int) player.getY();
+		return player == null ? 0 : (int) player.getY();
 	}
 
 	public void keyLeft() {
-		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
-		if (attemptedLocation == TileType.PASSABLE) {
-			setPlayer(getPlayerXCoordinate() - 1, getPlayerYCoordinate());
-			detectCollision();
-		}
+		playerMovement.moveLeft();
+		detectCollision();
 	}
 
 	public void keyRight() {
-		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
-		if (attemptedLocation == TileType.PASSABLE) {
-			setPlayer(getPlayerXCoordinate() + 1, getPlayerYCoordinate());
-			detectCollision();
-		}
+		playerMovement.moveRight();
+		detectCollision();
 	}
 
 	public void keyUp() {
-		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
-		if (attemptedLocation == TileType.PASSABLE) {
-			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() - 1);
-			detectCollision();
-		}
+		playerMovement.moveUp();
+		detectCollision();
 	}
 
 	public void keyDown() {
-		TileType attemptedLocation = getTileFromCoordinates(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
-		if (attemptedLocation == TileType.PASSABLE) {
-			setPlayer(getPlayerXCoordinate(), getPlayerYCoordinate() + 1);
-			detectCollision();
-		}
+		playerMovement.moveDown();
+		detectCollision();
 	}
 
 	public boolean isExit() {
@@ -119,7 +112,7 @@ public class GameEngine {
 	}
 
 	public void spawnFood() {
-		food = new Food(this, levelHorizontalDimension, levelVerticalDimension);
+		this.food = new Food(this, levelHorizontalDimension, levelVerticalDimension);
 	}
 
 	public Food getFood() {
@@ -131,20 +124,21 @@ public class GameEngine {
 	}
 
 	public void detectCollision() {
-		if (getPlayerXCoordinate() == food.getLocation().getX()
-				&& getPlayerYCoordinate() == food.getLocation().getY()) {
+		if (food == null) {
+			return;
+		}
+
+		if (getPlayerXCoordinate() == food.getLocation().x && getPlayerYCoordinate() == food.getLocation().y) {
 			food.collect();
 			eatCount++;
 			incrementGameLevel();
 			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
-
 		}
 	}
 
 	private void incrementGameLevel() {
 		if (eatCount >= 30) {
 			gameLevel++;
-			// System.out.println(gameLevel);
 			eatCount = 0;
 			spawnFood();
 		}
