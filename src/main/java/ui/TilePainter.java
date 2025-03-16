@@ -18,8 +18,12 @@ public class TilePainter {
 		}
 	}
 
-	void paintPlayer(Graphics graphics, int x, int y, int tileWidth, int tileHeight, TileType tileType) {
-		paintTile(graphics, tileWidth, tileHeight, x, y, tileType);
+	void paintPlayer(Graphics graphics, int x, int y, int tileWidth, int tileHeight, TileType tileType,
+			int playerLength) {
+		handleTile(graphics, tileType);
+		int width = tileWidth * playerLength;
+		int xPos = x * tileWidth - (width - tileWidth) / 2;
+		graphics.fillRect(xPos, y * tileHeight, width, tileHeight);
 	}
 
 	private void paintTile(Graphics graphics, int tileWidth, int tileHeight, int x, int y, TileType tileType) {

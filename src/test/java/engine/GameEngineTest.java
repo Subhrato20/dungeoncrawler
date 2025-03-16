@@ -135,6 +135,18 @@ public class GameEngineTest {
 	}
 
 	@Test
+	public void should_not_throw_exception_when_food_is_null() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		gameEngine.setFood(null);
+		gameEngine.detectCollision();
+
+		assertEquals(0, gameEngine.getEatCount());
+	}
+
+	@Test
 	public void should_increment_game_level_when_eat_count_reaches_30() {
 		gameEngine.setLevelHorizontalDimension(20);
 		gameEngine.setLevelVerticalDimension(20);

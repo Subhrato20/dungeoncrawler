@@ -31,7 +31,7 @@ public class GamePanel extends Panel {
 		requestFocusInWindow();
 		tilePainter.paintTiles(graphics, gameEngine, tileWidth, tileHeight);
 		tilePainter.paintPlayer(graphics, gameEngine.getPlayerXCoordinate(), gameEngine.getPlayerYCoordinate(),
-				tileWidth, tileHeight, TileType.PLAYER);
+				tileWidth, tileHeight, TileType.PLAYER, gameEngine.getPlayerLength());
 		tilePainter.paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
 
 		previewScoreUI(graphics);

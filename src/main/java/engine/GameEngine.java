@@ -124,11 +124,18 @@ public class GameEngine {
 	}
 
 	public void detectCollision() {
-		if (food == null) {
+		if (food == null)
 			return;
-		}
 
-		if (getPlayerXCoordinate() == food.getLocation().x && getPlayerYCoordinate() == food.getLocation().y) {
+		int foodX = food.getLocation().x;
+		int foodY = food.getLocation().y;
+		int playerX = getPlayerXCoordinate();
+		int playerY = getPlayerYCoordinate();
+		int playerLength = getPlayerLength();
+		int leftX = playerX - (playerLength / 2);
+		int rightX = leftX + playerLength - 1;
+
+		if (foodY == playerY && foodX >= leftX && foodX <= rightX) {
 			food.collect();
 			eatCount++;
 			incrementGameLevel();
@@ -150,5 +157,9 @@ public class GameEngine {
 
 	public int getGameLevel() {
 		return gameLevel;
+	}
+
+	public int getPlayerLength() {
+		return 1 + eatCount;
 	}
 }

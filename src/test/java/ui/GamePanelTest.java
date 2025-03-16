@@ -11,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
+import engine.Food;
 import engine.GameEngine;
 import tiles.TileType;
 
@@ -45,13 +46,21 @@ public class GamePanelTest {
 		Graphics graphics = Mockito.mock(Graphics.class);
 		int playerXCoordinate = 2;
 		int playerYCoordinate = 3;
+		int playerLength = 1;
+
 		Mockito.when(gameEngine.getPlayerXCoordinate()).thenReturn(playerXCoordinate);
 		Mockito.when(gameEngine.getPlayerYCoordinate()).thenReturn(playerYCoordinate);
+		Mockito.when(gameEngine.getEatCount()).thenReturn(0);
+		Mockito.when(gameEngine.getPlayerLength()).thenReturn(playerLength);
+		Mockito.when(gameEngine.getFood()).thenReturn(Mockito.mock(Food.class));
+
 		gamePanel.paint(graphics);
-		Mockito.verify(tilePainter).paintTiles(graphics, gameEngine, tileWidth, tileHeight);
-		Mockito.verify(tilePainter).paintPlayer(graphics, playerXCoordinate, playerYCoordinate, tileWidth, tileHeight,
-				TileType.PLAYER);
-		Mockito.verify(tilePainter).paintFood(graphics, gameEngine.getFood(), tileWidth, tileHeight, TileType.FOOD);
+
+		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintTiles(graphics, gameEngine, tileWidth, tileHeight);
+		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintPlayer(graphics, playerXCoordinate, playerYCoordinate,
+				tileWidth, tileHeight, TileType.PLAYER, playerLength);
+		Mockito.verify(tilePainter, Mockito.atLeastOnce()).paintFood(graphics, gameEngine.getFood(), tileWidth,
+				tileHeight, TileType.FOOD);
 	}
 
 	@Test

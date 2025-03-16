@@ -55,11 +55,27 @@ public class TilePainterTest {
 	}
 
 	@Test
-	public void paint_player() {
-
-		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER);
-
+	public void paint_player_with_length_1() {
+		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, 1);
 		Mockito.verify(graphics).fillRect(20, 60, 10, 20);
+	}
+
+	@Test
+	public void paint_player_with_length_3() {
+		int playerLength = 3;
+		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		int expectedWidth = TILE_WIDTH * playerLength;
+		int xPos = X * TILE_WIDTH - (expectedWidth - TILE_WIDTH) / 2;
+		Mockito.verify(graphics).fillRect(xPos, Y * TILE_HEIGHT, expectedWidth, TILE_HEIGHT);
+	}
+
+	@Test
+	public void paint_player_with_large_length() {
+		int playerLength = 1450;
+		tilePainter.paintPlayer(graphics, X, Y, TILE_WIDTH, TILE_HEIGHT, TileType.PLAYER, playerLength);
+		int expectedWidth = TILE_WIDTH * playerLength;
+		int xPos = X * TILE_WIDTH - (expectedWidth - TILE_WIDTH) / 2;
+		Mockito.verify(graphics).fillRect(xPos, Y * TILE_HEIGHT, expectedWidth, TILE_HEIGHT);
 	}
 
 	@Test
