@@ -10,6 +10,7 @@ import ui.GameFrame;
 
 public class GameEngine {
 
+	private static final int MIN_TIME_BETWEEN_MOVES_MS = 500;
 	private final LevelCreator levelCreator;
 	private final Map<Point, TileType> tiles = new HashMap<>();
 	private final PlayerMovement playerMovement;
@@ -22,7 +23,9 @@ public class GameEngine {
 	private int levelVerticalDimension;
 	private Point player;
 	private Food food;
-	private GrowthDirection growthDirection = GrowthDirection.HORIZONTAL; // Add growth direction
+	private GrowthDirection growthDirection = GrowthDirection.HORIZONTAL;
+	private Direction currentDirection = Direction.NONE;
+	private long lastMoveTime = 0;
 
 	public GameEngine(LevelCreator levelCreator) {
 		exit = false;
@@ -38,7 +41,10 @@ public class GameEngine {
 	}
 
 	public void run(GameFrame gameFrame) {
-		for (Component component : gameFrame.getComponents()) {
+		if (!isExit()) {
+			movePlayerContinuously();
+			detectCollision();
+			Component component = gameFrame.getComponents()[0];
 			component.repaint();
 		}
 	}
@@ -85,27 +91,35 @@ public class GameEngine {
 	}
 
 	public void keyLeft() {
-		playerMovement.moveLeft();
-		growthDirection = GrowthDirection.HORIZONTAL;
-		detectCollision();
+		if (isGameOver()) {
+			return;
+		}
+		currentDirection = Direction.LEFT;
+		this.growthDirection = GrowthDirection.HORIZONTAL;
 	}
 
 	public void keyRight() {
-		playerMovement.moveRight();
+		if (isGameOver()) {
+			return;
+		}
+		currentDirection = Direction.RIGHT;
 		growthDirection = GrowthDirection.HORIZONTAL;
-		detectCollision();
 	}
 
 	public void keyUp() {
-		playerMovement.moveUp();
+		if (isGameOver()) {
+			return;
+		}
+		currentDirection = Direction.UP;
 		growthDirection = GrowthDirection.VERTICAL;
-		detectCollision();
 	}
 
 	public void keyDown() {
-		playerMovement.moveDown();
+		if (isGameOver()) {
+			return;
+		}
+		currentDirection = Direction.DOWN;
 		growthDirection = GrowthDirection.VERTICAL;
-		detectCollision();
 	}
 
 	public boolean isExit() {
@@ -226,6 +240,36 @@ public class GameEngine {
 
 	public GrowthDirection getGrowthDirection() {
 		return growthDirection;
+	}
+
+	private void movePlayerContinuously() {
+		long currentTime = System.currentTimeMillis();
+
+		if (currentTime - lastMoveTime < MIN_TIME_BETWEEN_MOVES_MS) {
+			return;
+		}
+
+		lastMoveTime = currentTime;
+
+		switch (currentDirection) {
+		case LEFT:
+			playerMovement.moveLeft();
+			break;
+		case RIGHT:
+			playerMovement.moveRight();
+			break;
+		case UP:
+			playerMovement.moveUp();
+			break;
+		case DOWN:
+			playerMovement.moveDown();
+			break;
+		default:
+		}
+	}
+
+	public enum Direction {
+		UP, DOWN, LEFT, RIGHT, NONE;
 	}
 
 	public enum GrowthDirection {

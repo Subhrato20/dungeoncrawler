@@ -264,6 +264,12 @@ public class GameEngineTest {
 
 		gameEngine.keyRight();
 
+		GameFrame gameFrame = Mockito.mock(GameFrame.class);
+		Component mockComponent = Mockito.mock(Component.class);
+		when(gameFrame.getComponents()).thenReturn(new Component[] { mockComponent });
+
+		gameEngine.run(gameFrame);
+
 		assertTrue(gameEngine.isGameOver());
 	}
 
@@ -306,6 +312,184 @@ public class GameEngineTest {
 	public void keyDown_should_set_growth_direction_to_vertical() {
 		gameEngine.keyDown();
 		assertEquals(GameEngine.GrowthDirection.VERTICAL, gameEngine.getGrowthDirection());
+	}
+
+	@Test
+	public void should_not_detect_collision_when_food_is_outside_horizontal_player_area() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(12, 10));
+		gameEngine.setFood(mockFood);
+
+		gameEngine.detectCollision();
+
+		verify(mockFood, Mockito.never()).collect();
+		assertEquals(0, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_not_detect_collision_when_food_is_outside_vertical_player_area() {
+
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		gameEngine.keyUp();
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 12));
+		gameEngine.setFood(mockFood);
+
+		gameEngine.detectCollision();
+
+		verify(mockFood, Mockito.never()).collect();
+		assertEquals(0, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_detect_collision_with_longer_horizontal_player() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food initialFood = Mockito.mock(Food.class);
+		when(initialFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(initialFood);
+		gameEngine.detectCollision();
+
+		Food edgeFood = Mockito.mock(Food.class);
+		when(edgeFood.getLocation()).thenReturn(new Point(9, 10));
+		gameEngine.setFood(edgeFood);
+
+		gameEngine.detectCollision();
+
+		verify(edgeFood, Mockito.times(1)).collect();
+		assertEquals(2, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_detect_collision_with_longer_vertical_player() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		gameEngine.keyUp();
+		Food initialFood = Mockito.mock(Food.class);
+		when(initialFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(initialFood);
+		gameEngine.detectCollision();
+		Food edgeFood = Mockito.mock(Food.class);
+		when(edgeFood.getLocation()).thenReturn(new Point(10, 9));
+		gameEngine.setFood(edgeFood);
+
+		gameEngine.detectCollision();
+
+		verify(edgeFood, Mockito.times(1)).collect();
+		assertEquals(2, gameEngine.getEatCount());
+	}
+
+	@Test
+	public void should_not_move_player_when_game_over() {
+		gameEngine.setGameOver(true);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		gameEngine.keyRight();
+
+		GameFrame gameFrame = Mockito.mock(GameFrame.class);
+		Component mockComponent = Mockito.mock(Component.class);
+		when(gameFrame.getComponents()).thenReturn(new Component[] { mockComponent });
+		gameEngine.run(gameFrame);
+
+		assertEquals(10, gameEngine.getPlayerXCoordinate());
+		assertEquals(10, gameEngine.getPlayerYCoordinate());
+	}
+
+	@Test
+	public void should_not_place_obstacle_at_player_position() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(5, 5, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		for (int eatCount = 0; eatCount < 30; eatCount++) {
+			gameEngine.detectCollision();
+		}
+
+		assertNotEquals(TileType.OBSTACLE, gameEngine.getTileFromCoordinates(5, 5));
+	}
+
+	@Test
+	public void should_handle_null_player_coordinates() {
+		gameEngine = new GameEngine(levelCreator);
+
+		assertEquals(0, gameEngine.getPlayerXCoordinate());
+		assertEquals(0, gameEngine.getPlayerYCoordinate());
+	}
+
+	@Test
+	public void movePlayerContinuously_should_respect_cool_down_period() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+		gameEngine.keyRight();
+
+		GameFrame gameFrame = Mockito.mock(GameFrame.class);
+		Component mockComponent = Mockito.mock(Component.class);
+		when(gameFrame.getComponents()).thenReturn(new Component[] { mockComponent });
+
+		gameEngine.run(gameFrame);
+		int firstPosition = gameEngine.getPlayerXCoordinate();
+		gameEngine.run(gameFrame);
+		int secondPosition = gameEngine.getPlayerXCoordinate();
+
+		assertEquals(firstPosition, secondPosition);
+	}
+
+	@Test
+	public void should_increment_player_length_when_eating_food() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		int initialLength = gameEngine.getPlayerLength();
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		gameEngine.detectCollision();
+
+		assertEquals(initialLength + 1, gameEngine.getPlayerLength());
+	}
+
+	@Test
+	public void should_not_move_when_direction_is_none() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		GameFrame gameFrame = Mockito.mock(GameFrame.class);
+		Component mockComponent = Mockito.mock(Component.class);
+		when(gameFrame.getComponents()).thenReturn(new Component[] { mockComponent });
+		gameEngine.run(gameFrame);
+
+		assertEquals(10, gameEngine.getPlayerXCoordinate());
+		assertEquals(10, gameEngine.getPlayerYCoordinate());
+	}
+
+	@Test
+	public void should_not_run_when_exit_is_true() {
+		gameEngine.setExit(true);
+
+		GameFrame gameFrame = Mockito.mock(GameFrame.class);
+		Component mockComponent = Mockito.mock(Component.class);
+		when(gameFrame.getComponents()).thenReturn(new Component[] { mockComponent });
+
+		gameEngine.run(gameFrame);
+
+		verify(mockComponent, Mockito.never()).repaint();
 	}
 
 }

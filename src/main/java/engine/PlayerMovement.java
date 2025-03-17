@@ -31,39 +31,49 @@ public class PlayerMovement {
 		int currentY = gameEngine.getPlayerYCoordinate();
 		int newX = currentX + deltaX;
 		int newY = currentY + deltaY;
+		int gameLevel = gameEngine.getGameLevel();
 
-		boolean isHorizontal = deltaX != 0;
-		boolean isVertical = deltaY != 0;
-
-		if (isHorizontal) {
-			int horizontalDim = gameEngine.getLevelHorizontalDimension();
-			if (newX < 0 || newX >= horizontalDim) {
-				if (gameEngine.getGameLevel() <= 2) {
-					newX = (newX < 0) ? horizontalDim - 1 : 0;
-				} else {
-					return;
-				}
+		if (deltaX != 0) {
+			newX = adjustHorizontalCoordinate(newX, gameLevel);
+			if (newX == -1) {
+				return;
 			}
-		}
-
-		if (isVertical) {
-			int verticalDim = gameEngine.getLevelVerticalDimension();
-			if (newY < 0 || newY >= verticalDim) {
-				if (gameEngine.getGameLevel() <= 2) {
-					newY = (newY < 0) ? verticalDim - 1 : 0;
-				} else {
-					return;
-				}
-			}
-		}
-
-		if (gameEngine.getGameLevel() > 2) {
-			TileType tile = gameEngine.getTileFromCoordinates(newX, newY);
-			if (tile == TileType.NOT_PASSABLE) {
+		} else if (deltaY != 0) {
+			newY = adjustVerticalCoordinate(newY, gameLevel);
+			if (newY == -1) {
 				return;
 			}
 		}
 
+		if (gameLevel > 2 && isTileBlocked(newX, newY)) {
+			return;
+		}
+
 		gameEngine.setPlayer(newX, newY);
+	}
+
+	private int adjustHorizontalCoordinate(int newX, int gameLevel) {
+		int horizontalDim = gameEngine.getLevelHorizontalDimension();
+		return adjustCoordinate(newX, horizontalDim, gameLevel);
+	}
+
+	private int adjustVerticalCoordinate(int newY, int gameLevel) {
+		int verticalDim = gameEngine.getLevelVerticalDimension();
+		return adjustCoordinate(newY, verticalDim, gameLevel);
+	}
+
+	private int adjustCoordinate(int newCoord, int dimension, int gameLevel) {
+		if (newCoord < 0 || newCoord >= dimension) {
+			return (gameLevel <= 2) ? wrapAround(newCoord, dimension) : -1;
+		}
+		return newCoord;
+	}
+
+	private int wrapAround(int coord, int dimension) {
+		return (coord < 0) ? dimension - 1 : 0;
+	}
+
+	private boolean isTileBlocked(int x, int y) {
+		return gameEngine.getTileFromCoordinates(x, y) == TileType.NOT_PASSABLE;
 	}
 }
