@@ -283,11 +283,14 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int eatCount = 0; eatCount < 120; eatCount++) {
+		gameEngine.getGameLevel();
+
+		for (int eatCount = 0; eatCount < 24; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
 		assertTrue(gameEngine.isVictory());
+		assertEquals(5, gameEngine.getGameLevel());
 	}
 
 	@Test
