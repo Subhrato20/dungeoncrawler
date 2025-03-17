@@ -32,7 +32,7 @@ public class PlayerMovement {
 		int gameLevel = gameEngine.getGameLevel();
 
 		int[] adjustedCoordinates = adjustDataCoordinates(deltaX, deltaY, currentX, currentY, gameLevel);
-		if (adjustedCoordinates == null) {
+		if (adjustedCoordinates.length == 0) {
 			return;
 		}
 
@@ -53,12 +53,12 @@ public class PlayerMovement {
 		if (deltaX != 0) {
 			newX = adjustHorizontalCoordinate(newX, gameLevel);
 			if (newX == -1) {
-				return null;
+				return new int[0];
 			}
 		} else {
 			newY = adjustVerticalCoordinate(newY, gameLevel);
 			if (newY == -1) {
-				return null;
+				return new int[0];
 			}
 		}
 
@@ -75,15 +75,15 @@ public class PlayerMovement {
 		return adjustCoordinate(newY, verticalDim, gameLevel);
 	}
 
-	private int adjustCoordinate(int newCoord, int dimension, int gameLevel) {
-		if (newCoord < 0 || newCoord >= dimension) {
-			return (gameLevel <= 2) ? wrapAround(newCoord, dimension) : -1;
+	private int adjustCoordinate(int newCoordinate, int dimension, int gameLevel) {
+		if (newCoordinate < 0 || newCoordinate >= dimension) {
+			return (gameLevel <= 2) ? wrapAround(newCoordinate, dimension) : -1;
 		}
-		return newCoord;
+		return newCoordinate;
 	}
 
-	private int wrapAround(int coord, int dimension) {
-		return (coord < 0) ? dimension - 1 : 0;
+	private int wrapAround(int coordinate, int dimension) {
+		return (coordinate < 0) ? dimension - 1 : 0;
 	}
 
 	private boolean isTileBlocked(int x, int y) {

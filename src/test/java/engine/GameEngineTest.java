@@ -146,7 +146,7 @@ public class GameEngineTest {
 	}
 
 	@Test
-	public void should_increment_game_level_when_eat_count_reaches_30() {
+	public void should_increment_game_level_when_eat_count_reaches_6() {
 		gameEngine.setLevelHorizontalDimension(20);
 		gameEngine.setLevelVerticalDimension(20);
 		gameEngine.addTile(10, 10, TileType.PLAYER);
@@ -156,7 +156,7 @@ public class GameEngineTest {
 
 		gameEngine.setFood(mockFood);
 
-		for (int eatCount = 0; eatCount < 30; eatCount++) {
+		for (int eatCount = 0; eatCount < 6; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -166,7 +166,7 @@ public class GameEngineTest {
 	}
 
 	@Test
-	public void should_not_increment_game_level_before_30_food_items() {
+	public void should_not_increment_game_level_before_6_food_items() {
 		gameEngine.setLevelHorizontalDimension(20);
 		gameEngine.setLevelVerticalDimension(20);
 		gameEngine.addTile(10, 10, TileType.PLAYER);
@@ -175,16 +175,16 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int eatCount = 0; eatCount < 29; eatCount++) {
+		for (int eatCount = 0; eatCount < 5; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
 		assertEquals(1, gameEngine.getGameLevel());
-		assertEquals(29, gameEngine.getEatCount());
+		assertEquals(5, gameEngine.getEatCount());
 	}
 
 	@Test
-	public void should_increment_level_exactly_at_30_food_items() {
+	public void should_increment_level_exactly_at_6_food_items() {
 		gameEngine.setLevelHorizontalDimension(20);
 		gameEngine.setLevelVerticalDimension(20);
 		gameEngine.addTile(10, 10, TileType.PLAYER);
@@ -193,7 +193,7 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int eatCount = 0; eatCount < 30; eatCount++) {
+		for (int eatCount = 0; eatCount < 6; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -219,7 +219,7 @@ public class GameEngineTest {
 		Food mockFood = Mockito.mock(Food.class);
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
-		for (int eatCount = 0; eatCount < 30; eatCount++) {
+		for (int eatCount = 0; eatCount < 6; eatCount++) {
 			gameEngine.detectCollision();
 		}
 		assertEquals(2, gameEngine.getGameLevel());
@@ -237,7 +237,7 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(0, 0));
 		gameEngine.setFood(mockFood);
 
-		for (int eatCount = 0; eatCount < 30; eatCount++) {
+		for (int eatCount = 0; eatCount < 6; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -256,7 +256,7 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(4, 5));
 
 		gameEngine.setFood(mockFood);
-		for (int eatCount = 0; eatCount < 30; eatCount++) {
+		for (int eatCount = 0; eatCount < 6; eatCount++) {
 			gameEngine.detectCollision();
 		}
 
@@ -502,7 +502,7 @@ public class GameEngineTest {
 		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
 		gameEngine.setFood(mockFood);
 
-		for (int i = 0; i < 30 * 3; i++) {
+		for (int i = 0; i < 6 * 3; i++) {
 			gameEngine.detectCollision();
 		}
 		assertEquals(4, gameEngine.getGameLevel());

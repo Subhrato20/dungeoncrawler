@@ -150,27 +150,20 @@ public class GameEngine {
 			int playerY = getPlayerYCoordinate();
 			int playerLength = getPlayerLength();
 
-			if (growthDirection == GrowthDirection.HORIZONTAL) {
-				int leftX = playerX - (playerLength / 2);
-				int rightX = leftX + playerLength - 1;
-				if (foodY == playerY && foodX >= leftX && foodX <= rightX) {
-					food.collect();
-					eatCount++;
-					incrementGameLevel();
-					this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
-				}
-			} else if (growthDirection == GrowthDirection.VERTICAL) {
-				int topY = playerY - (playerLength / 2);
-				int bottomY = topY + playerLength - 1;
-				if (foodX == playerX && foodY >= topY && foodY <= bottomY) {
-					food.collect();
-					eatCount++;
-					incrementGameLevel();
-					this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
-				}
-			}
+			growthCheck(playerX, playerLength, foodY, playerY, foodX);
 		}
 
+		introduceObstacle();
+		victory();
+	}
+
+	private void victory() {
+		if (gameLevel >= 5) {
+			setVictory(true);
+		}
+	}
+
+	private void introduceObstacle() {
 		if (gameLevel >= 2) {
 			int playerX = getPlayerXCoordinate();
 			int playerY = getPlayerYCoordinate();
@@ -179,8 +172,35 @@ public class GameEngine {
 				setGameOver(true);
 			}
 		}
-		if (gameLevel >= 5) {
-			setVictory(true);
+	}
+
+	private void growthCheck(int playerX, int playerLength, int foodY, int playerY, int foodX) {
+		if (growthDirection == GrowthDirection.HORIZONTAL) {
+			growHorizontally(playerX, playerLength, foodY, playerY, foodX);
+		} else if (growthDirection == GrowthDirection.VERTICAL) {
+			growVertically(playerY, playerLength, foodX, playerX, foodY);
+		}
+	}
+
+	private void growHorizontally(int playerX, int playerLength, int foodY, int playerY, int foodX) {
+		int leftX = playerX - (playerLength / 2);
+		int rightX = leftX + playerLength - 1;
+		if (foodY == playerY && foodX >= leftX && foodX <= rightX) {
+			food.collect();
+			eatCount++;
+			incrementGameLevel();
+			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
+		}
+	}
+
+	private void growVertically(int playerY, int playerLength, int foodX, int playerX, int foodY) {
+		int topY = playerY - (playerLength / 2);
+		int bottomY = topY + playerLength - 1;
+		if (foodX == playerX && foodY >= topY && foodY <= bottomY) {
+			food.collect();
+			eatCount++;
+			incrementGameLevel();
+			this.food = new Food(this, getLevelHorizontalDimension(), getLevelVerticalDimension());
 		}
 	}
 
@@ -202,7 +222,7 @@ public class GameEngine {
 	}
 
 	private void incrementGameLevel() {
-		if (eatCount >= 30) {
+		if (eatCount >= 6) {
 			gameLevel++;
 			eatCount = 0;
 

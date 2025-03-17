@@ -107,7 +107,9 @@ public class GamePanel extends Panel {
 			case Event.DOWN:
 				gameEngine.keyDown();
 				break;
+			default:
 			}
+
 		}
 		return true;
 	}
