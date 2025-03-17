@@ -10,10 +10,10 @@ import ui.GameFrame;
 
 public class GameEngine {
 
-	private static final int MIN_TIME_BETWEEN_MOVES_MS = 500;
 	private final LevelCreator levelCreator;
 	private final Map<Point, TileType> tiles = new HashMap<>();
 	private final PlayerMovement playerMovement;
+	private int minTimeBetweenMovesMs = 500;
 	private int eatCount = 0;
 	private int gameLevel = 1;
 	private boolean gameOver = false;
@@ -179,7 +179,7 @@ public class GameEngine {
 				setGameOver(true);
 			}
 		}
-		if (gameLevel > 4) {
+		if (gameLevel >= 5) {
 			setVictory(true);
 		}
 	}
@@ -205,6 +205,11 @@ public class GameEngine {
 		if (eatCount >= 30) {
 			gameLevel++;
 			eatCount = 0;
+
+			if (gameLevel >= 4) {
+				minTimeBetweenMovesMs = 250;
+			}
+
 			spawnFood();
 			placeObstacles();
 		}
@@ -245,7 +250,7 @@ public class GameEngine {
 	private void movePlayerContinuously() {
 		long currentTime = System.currentTimeMillis();
 
-		if (currentTime - lastMoveTime < MIN_TIME_BETWEEN_MOVES_MS) {
+		if (currentTime - lastMoveTime < minTimeBetweenMovesMs) {
 			return;
 		}
 
@@ -265,7 +270,12 @@ public class GameEngine {
 			playerMovement.moveDown();
 			break;
 		default:
+			break;
 		}
+	}
+
+	public int getMinTimeBetweenMovesMs() {
+		return minTimeBetweenMovesMs;
 	}
 
 	public enum Direction {

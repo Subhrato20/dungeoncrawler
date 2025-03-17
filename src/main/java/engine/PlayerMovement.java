@@ -29,27 +29,40 @@ public class PlayerMovement {
 	private void move(int deltaX, int deltaY) {
 		int currentX = gameEngine.getPlayerXCoordinate();
 		int currentY = gameEngine.getPlayerYCoordinate();
-		int newX = currentX + deltaX;
-		int newY = currentY + deltaY;
 		int gameLevel = gameEngine.getGameLevel();
 
-		if (deltaX != 0) {
-			newX = adjustHorizontalCoordinate(newX, gameLevel);
-			if (newX == -1) {
-				return;
-			}
-		} else if (deltaY != 0) {
-			newY = adjustVerticalCoordinate(newY, gameLevel);
-			if (newY == -1) {
-				return;
-			}
+		int[] adjustedCoordinates = adjustDataCoordinates(deltaX, deltaY, currentX, currentY, gameLevel);
+		if (adjustedCoordinates == null) {
+			return;
 		}
+
+		int newX = adjustedCoordinates[0];
+		int newY = adjustedCoordinates[1];
 
 		if (gameLevel > 2 && isTileBlocked(newX, newY)) {
 			return;
 		}
 
 		gameEngine.setPlayer(newX, newY);
+	}
+
+	private int[] adjustDataCoordinates(int deltaX, int deltaY, int currentX, int currentY, int gameLevel) {
+		int newX = currentX + deltaX;
+		int newY = currentY + deltaY;
+
+		if (deltaX != 0) {
+			newX = adjustHorizontalCoordinate(newX, gameLevel);
+			if (newX == -1) {
+				return null;
+			}
+		} else {
+			newY = adjustVerticalCoordinate(newY, gameLevel);
+			if (newY == -1) {
+				return null;
+			}
+		}
+
+		return new int[] { newX, newY };
 	}
 
 	private int adjustHorizontalCoordinate(int newX, int gameLevel) {

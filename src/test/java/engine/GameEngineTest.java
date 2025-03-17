@@ -492,4 +492,28 @@ public class GameEngineTest {
 		verify(mockComponent, Mockito.never()).repaint();
 	}
 
+	@Test
+	public void should_reduce_move_delay_to_250_when_game_level_reaches_4() {
+		gameEngine.setLevelHorizontalDimension(20);
+		gameEngine.setLevelVerticalDimension(20);
+		gameEngine.addTile(10, 10, TileType.PLAYER);
+
+		Food mockFood = Mockito.mock(Food.class);
+		when(mockFood.getLocation()).thenReturn(new Point(10, 10));
+		gameEngine.setFood(mockFood);
+
+		for (int i = 0; i < 30 * 3; i++) {
+			gameEngine.detectCollision();
+		}
+		assertEquals(4, gameEngine.getGameLevel());
+
+		assertEquals(250, gameEngine.getMinTimeBetweenMovesMs());
+	}
+
+	@Test
+	public void should_start_with_initial_delay_of_500_ms() {
+		int initialDelay = gameEngine.getMinTimeBetweenMovesMs();
+		assertEquals(500, initialDelay);
+	}
+
 }
