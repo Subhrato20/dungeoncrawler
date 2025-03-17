@@ -22,7 +22,17 @@ public class TileColorMapTest {
 
 	@Test
 	public void player() {
-		assertSame(Color.GREEN, TileColorMap.get(TileType.PLAYER));
+		assertSame(Color.BLACK, TileColorMap.get(TileType.PLAYER));
+	}
+
+	@Test
+	public void food() {
+		assertSame(Color.RED, TileColorMap.get(TileType.FOOD));
+	}
+
+	@Test
+	public void obstacle() {
+		assertSame(Color.ORANGE, TileColorMap.get(TileType.OBSTACLE));
 	}
 
 }
